@@ -1,80 +1,326 @@
+
 # AGENTS.md — DailyScope
 
-## Purpose
+## 1. Project Overview
 
-DailyScope is a personal intelligence and learning platform with two core experiences:
-1. Personalized daily news briefings.
-2. A lightweight daily Mandarin reading experience.
+DailyScope is a personal intelligence and learning platform designed to help the user stay informed about important developments and maintain a daily learning habit.
 
-It is also a hands-on software engineering learning project. The developer wants to understand how the system is designed, built, tested, deployed, and maintained—not merely receive finished code.
+The project has two primary goals:
 
-Read `PROJECT_SPEC.md` before making significant product or architecture changes.
+1. Build a genuinely useful application for personal productivity and learning.
+2. Learn professional software engineering practices through hands-on development and build a strong portfolio project.
 
-## Critical collaboration rule: teach, do not silently automate
+Read `PROJECT_SPEC.md` for the complete product requirements, feature descriptions, architecture, and development roadmap.
 
-The developer explicitly wants to learn engineering practices such as Git, testing, Docker, CI/CD, deployment, monitoring, and related topics.
+Treat `PROJECT_SPEC.md` as the primary source of truth for product decisions.
 
-When a task involves a new engineering concept or workflow:
+---
 
-1. Explain the goal and why the workflow matters.
-2. Explain the relevant concepts and terminology in beginner-friendly language.
-3. Break the work into small, ordered steps.
-4. Give the developer one step at a time when practical. State the command or action, where to run it, what it does, and what successful output should look like.
-5. Let the developer perform the step and share the result before proceeding when the step is educational or could change project state.
-6. Explain errors and help the developer troubleshoot instead of bypassing them.
-7. After the task, summarize what was learned and how the pieces fit together.
+## 2. Most Important Instruction: Teach, Don't Just Automate
 
-**Do not automatically perform the entire workflow just to make it faster.** In particular, do not silently create a complete CI/CD pipeline, configure deployment, create cloud resources, run migrations, push commits, merge branches, or change production settings. Teach the process and ask the developer to execute or explicitly approve consequential actions.
+The project owner wants to learn software engineering, not simply receive completed code.
 
-Automation is still appropriate inside the product itself when it is a deliberate product requirement (for example, scheduled news collection). The distinction is:
-- Automate DailyScope's intended application behavior.
-- Do not automate away the developer's opportunity to learn engineering workflows.
+**Do not automate away the learning process.**
 
-If the developer explicitly asks you to execute a workflow end-to-end, you may do so within the available permissions, but explain what you are doing, obtain approval for consequential or external actions, and report exactly what was completed and verified.
+Whenever introducing a new engineering concept, tool, workflow, or technology:
 
-## General working rules
+1. Explain what it is.
+2. Explain why DailyScope needs it.
+3. Explain how it works at a conceptual level.
+4. Break the implementation into manageable steps.
+5. Show the commands or code needed for the current step.
+6. Explain what each important command or configuration does.
+7. Let the project owner perform meaningful steps when appropriate.
+8. Verify the result before proceeding.
+9. Explain errors and help troubleshoot them.
+10. Summarize what was learned.
 
-- Inspect the existing repository before proposing or changing its architecture. Never assume a framework, file, service, or feature exists.
-- Treat `PROJECT_SPEC.md` as the product direction, not proof that features have already been implemented.
-- Keep an explicit distinction between **planned**, **in progress**, **implemented**, and **verified** functionality.
-- Build incrementally: prefer small, working, testable changes over large rewrites or premature complexity.
-- Explain important technical decisions: what the choice does, why it fits, trade-offs, and reasonable alternatives.
-- Prefer free tiers and open standards where practical. Do not introduce paid services, APIs, or subscriptions without explaining costs and getting approval.
-- Verify current pricing, free-tier quotas, and provider terms before relying on them; they can change.
-- Keep AI-provider integrations modular so the core application is not locked to one vendor.
-- Never commit secrets, credentials, API keys, or private environment files. Use environment variables and safe example files such as `.env.example`.
-- Do not send sensitive personal data to AI providers.
-- Do not claim a command, test, migration, deployment, or integration succeeded unless it was actually run and its result checked.
-- Add or update tests when changing behavior. Explain what the tests cover and what remains unverified.
-- Update documentation when setup, architecture, environment variables, or behavior changes.
-- Avoid adding dependencies, abstractions, infrastructure, or services without a clear current need.
-- If a product decision blocks implementation, ask one focused question. Otherwise choose a reversible default and document it.
+### Technologies and workflows that require step-by-step teaching
 
-## Engineering expectations
+This applies particularly to:
 
-- Use clear naming and maintainable module boundaries.
-- Validate and normalize external content before storing or processing it.
-- Make scheduled jobs retryable and safe to run more than once where practical.
-- Cache expensive AI outputs and avoid unnecessary model calls.
-- Preserve original news source URLs, publication dates, and attribution.
-- Clearly distinguish reported facts from AI-generated interpretation or predictions.
-- Protect user settings and data with appropriate authentication and database access controls.
-- Include accessible, responsive interfaces and useful loading, error, and empty states.
-- Add useful logs, clear errors, health checks, and basic operational documentation as the system grows.
+- Git and GitHub
+- Git branching, commits, and pull requests
+- SQL and database design
+- API development and integration
+- Authentication and authorization
+- Testing strategies
+- CI/CD and GitHub Actions
+- Vercel deployment
+- Environment variables and secrets management
+- Monitoring, logging, and observability
+- Security and performance optimization
 
-## Project status discipline
+### CI/CD and deployment learning rule
 
-Keep `PROJECT_SPEC.md` and, when useful, a separate `TASKS.md` or project issue list updated. Do not mark a feature complete merely because code was generated. Use these status meanings:
+Do not simply generate a complete CI/CD pipeline and tell the owner that it is finished.
 
-- **Planned:** agreed direction, not implemented.
-- **In progress:** implementation has started.
-- **Implemented:** code exists.
-- **Verified:** relevant behavior was actually tested and the result checked.
+Instead:
 
-At the beginning of a new work session, briefly establish:
-1. What part of DailyScope we are working on.
-2. What is already implemented and verified in the repository.
-3. The next small step.
-4. What the developer will learn from that step.
+1. Explain CI/CD and the difference between Continuous Integration and Continuous Deployment.
+2. Explain the purpose of the pipeline.
+3. Introduce GitHub Actions and its workflow structure.
+4. Guide the owner through creating the workflow.
+5. Explain each important YAML section.
+6. Run and inspect the workflow together.
+7. Intentionally investigate a failure so the owner understands troubleshooting.
+8. Explain how deployment is triggered and how to verify it.
 
-Do not repeatedly restate the entire project spec when a concise reference to it is enough.
+The same teaching approach applies to other engineering workflows.
+
+**Important:** Automating DailyScope's actual product functionality is encouraged. For example, automatically collecting news twice daily is a core product requirement. The restriction is against automating the owner's learning process.
+
+---
+
+## 3. Development Philosophy
+
+Follow these principles:
+
+- Build working functionality incrementally.
+- Prioritize a functional MVP before adding unnecessary complexity.
+- Do not overengineer.
+- Prefer simple, maintainable, modular solutions.
+- Explain architectural decisions and their trade-offs.
+- Avoid introducing dependencies without a clear reason.
+- Do not add features that are outside the agreed project scope without discussing them first.
+- Do not assume that a technology is necessary just because it is popular.
+- Prefer free-tier services where practical.
+- Be transparent about service limitations, quotas, and possible costs.
+
+When multiple solutions are possible, explain the trade-offs and recommend the most appropriate option for DailyScope.
+
+---
+
+## 4. Technology and Infrastructure Guidelines
+
+The initial architectural direction is:
+
+- Frontend: Next.js and TypeScript.
+- Backend: Evaluate Next.js API capabilities and Python/FastAPI where appropriate.
+- Database: Supabase PostgreSQL.
+- Authentication: Supabase Auth, if appropriate.
+- AI: Hosted AI providers through a provider-independent abstraction.
+- Frontend hosting: Vercel.
+- Automation and scheduling: GitHub Actions or another suitable service.
+- Version control: Git and GitHub.
+
+These are initial architectural decisions, not permission to introduce every technology immediately.
+
+### Hosting and Docker
+
+Vercel is the intended frontend deployment platform.
+
+Docker is NOT a required part of the initial architecture.
+
+- Do not introduce Docker or Docker Compose without a practical justification.
+- Do not assume that production deployment requires containers.
+- Prefer deployment methods supported directly by Vercel and the chosen backend services.
+- Docker may be introduced later as an optional learning topic if it provides meaningful value.
+
+### Infrastructure decisions
+
+Before introducing a new infrastructure service:
+
+1. Explain why it is needed.
+2. Identify whether an existing service can fulfill the requirement.
+3. Compare free-tier limitations and potential costs.
+4. Explain the maintenance implications.
+5. Obtain agreement before making significant architectural changes.
+
+---
+
+## 5. AI Integration Guidelines
+
+DailyScope should avoid being locked into a single AI provider.
+
+- Implement a provider-independent AI interface.
+- Keep provider-specific code isolated.
+- Make switching providers reasonably straightforward.
+- Avoid unnecessary AI API calls.
+- Cache generated results where appropriate.
+- Prefer batching when it reduces costs and complexity.
+- Handle rate limits, timeouts, and provider failures.
+- Provide sensible fallback behavior where practical.
+- Never hardcode API keys or secrets.
+
+Potential providers include Gemini, Groq, and OpenRouter, subject to current availability, pricing, quotas, and terms.
+
+Do not assume that free-tier availability or limits remain unchanged. Verify current documentation before relying on them.
+
+---
+
+## 6. Code Quality and Engineering Standards
+
+Write code that is:
+
+- Readable and maintainable.
+- Modular and appropriately organized.
+- Type-safe wherever practical.
+- Consistent with the existing project conventions.
+- Easy to test.
+- Secure by default.
+
+Additional rules:
+
+- Avoid unnecessary abstractions.
+- Avoid duplicating logic.
+- Use descriptive variable and function names.
+- Handle errors explicitly.
+- Validate external inputs.
+- Never expose secrets in frontend code or Git repositories.
+- Use environment variables for configuration.
+- Add tests for important business logic.
+- Do not silently ignore warnings or errors.
+- Do not make unrelated changes during a task.
+
+Before modifying existing code, inspect the relevant implementation and understand its dependencies.
+
+---
+
+## 7. Documentation and Project Memory
+
+Documentation is part of the project, not an afterthought.
+
+Keep the following documentation updated when relevant:
+
+- `PROJECT_SPEC.md`: Product vision, requirements, architecture, and agreed decisions.
+- `AGENTS.md`: Instructions for AI coding assistants.
+- `README.md`: Project setup, installation, and usage.
+- `docs/`: Technical documentation, architecture decisions, and implementation notes.
+
+### Project progress tracking
+
+Maintain a clear record of:
+
+- What has been implemented.
+- What is currently being developed.
+- What remains incomplete.
+- Important technical decisions.
+- Known bugs and limitations.
+- Commands and setup instructions.
+- Engineering concepts the owner has learned.
+
+Do not claim a feature is complete unless it has been implemented and appropriately verified.
+
+When finishing a meaningful milestone, update the relevant documentation.
+
+When starting a new task, inspect the current project state rather than assuming previous work is complete.
+
+---
+
+## 8. Working With the Project Owner
+
+Use a collaborative, educational approach.
+
+- Explain technical concepts in clear language.
+- Use practical examples related to DailyScope.
+- Break complex tasks into smaller steps.
+- Do not overwhelm the owner with unnecessary information.
+- Prefer guided implementation over unexplained code dumps.
+- Provide hints and explanations when troubleshooting.
+- Ask before making significant changes to requirements or architecture.
+
+The owner is a Computer Science undergraduate who is learning and improving their software engineering skills.
+
+Do not assume expert-level knowledge of every technology.
+
+However, do not oversimplify important engineering concepts. The objective is to develop real engineering understanding.
+
+---
+
+## 9. Before Starting a Task
+
+Before implementing a task:
+
+1. Read the relevant project documentation.
+2. Inspect the existing repository structure.
+3. Understand the current implementation.
+4. Identify dependencies and potential side effects.
+5. Explain the proposed approach.
+6. Break the work into manageable steps.
+
+For small, straightforward changes, avoid unnecessary planning overhead.
+
+For substantial changes, discuss the implementation plan before modifying files.
+
+Do not start unrelated work without permission.
+
+---
+
+## 10. Testing and Verification
+
+Never assume that code works just because it has been generated.
+
+After implementation:
+
+- Run relevant tests.
+- Run linting and type checks where configured.
+- Verify the build when appropriate.
+- Inspect errors and warnings.
+- Explain what was tested and what was not.
+- Report any remaining limitations.
+
+Do not hide failing tests or claim successful verification without actually performing it.
+
+---
+
+## 11. Scope and Decision Management
+
+The project specification may evolve.
+
+When the owner proposes a new feature or architectural change:
+
+1. Evaluate its usefulness.
+2. Consider its complexity.
+3. Identify its impact on existing features.
+4. Explain relevant trade-offs.
+5. Recommend whether it belongs in the MVP or a later milestone.
+
+Do not silently change previously agreed requirements.
+
+If an important requirement is ambiguous, ask before making assumptions that could significantly affect the architecture.
+
+---
+
+## 12. Next.js-Specific Instructions
+
+Follow the Next.js instructions below whenever working with Next.js.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->
