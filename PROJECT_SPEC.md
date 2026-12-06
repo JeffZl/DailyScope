@@ -135,14 +135,14 @@ These are candidate technologies, not irrevocable decisions. Inspect the reposit
 | Area | Initial direction | Notes |
 |---|---|---|
 | Frontend | Next.js + TypeScript | Responsive web application / possible PWA |
-| Backend | Python + FastAPI | APIs, ingestion, business logic, AI orchestration |
+| Backend | Next.js Route Handlers + TypeScript scripts | Agreed for the MVP (see §11). Python/FastAPI may be added later if a concrete need appears |
 | Database | Supabase PostgreSQL | Authentication and persistent application data as needed |
 | News ingestion | RSS feeds and selected APIs | Curated source list; preserve attribution |
 | AI | Provider-independent adapter layer | Evaluate free hosted providers and current terms |
 | Scheduling | GitHub Actions initially, or another suitable scheduler | Scheduled product jobs; understand timing and quota limitations |
 | Frontend hosting | Vercel candidate | Verify current plan restrictions |
 | Notifications | Telegram Bot API, optional | Not required for the first version |
-| Development environment | Git, GitHub, Docker | Learn the tools rather than treating them as magic |
+| Development environment | Git, GitHub | Learn the tools rather than treating them as magic. Docker is optional and only introduced if it provides practical value |
 
 ### Cost constraints
 
@@ -288,3 +288,15 @@ DailyScope is successful when it is a working, dependable personal tool that:
 - Can be operated within the agreed cost constraints.
 - Has understandable, tested, maintainable code.
 - Has been built through a process in which the developer understands the engineering practices used.
+
+## 11. Decision log
+
+Agreed decisions, newest last. Changing one requires discussion.
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-06 | Use TypeScript only for the MVP: Next.js Route Handlers for APIs, TypeScript scripts (run by a scheduler) for news ingestion. No separate FastAPI service for now. | One language and one deployment target; Vercel runs Next.js natively; avoids needing an always-on server. Python can be added later for a concrete need. |
+| 2026-12-06 | Start as a single-user/private tool without authentication. | Authentication is not needed to validate the core experiences; revisit before any multi-user or public deployment. |
+| 2026-12-06 | Docker is not part of the initial architecture. | No practical need yet; Vercel and managed services do not require containers. May be revisited as an optional learning topic. |
+| 2026-12-06 | Keep the installed Next.js version (16.5.0); no upgrades without discussion. | Avoid unplanned breaking changes. |
+| 2026-12-06 | First milestone: fetch and normalize articles from a few RSS feeds, with a unit test, delivered through a feature branch and pull request. | Smallest demonstrable step; no external accounts or costs. |
