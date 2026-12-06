@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture modelled on BBC/Ars Technica feeds: CDATA, tracking params, GMT dates, guid attributes. -->
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title><![CDATA[Example World News]]></title>
+    <link>https://news.example.com/</link>
+    <item>
+      <title><![CDATA[Leaders meet to discuss climate & trade]]></title>
+      <description><![CDATA[Talks continue for a second day.]]></description>
+      <link>https://news.example.com/articles/abc123?at_medium=RSS&amp;at_campaign=rss</link>
+      <guid isPermaLink="false">https://news.example.com/articles/abc123#0</guid>
+      <pubDate>Sun, 06 Dec 2026 07:26:23 GMT</pubDate>
+    </item>
+    <item>
+      <title>Researchers publish new results</title>
+      <link>https://news.example.com/science/2026/12/new-results/</link>
+      <dc:creator><![CDATA[A. Writer]]></dc:creator>
+      <pubDate>Sat, 05 Dec 2026 20:24:32 +0000</pubDate>
+      <guid isPermaLink="true">https://news.example.com/science/2026/12/new-results/</guid>
+      <description>
+        <![CDATA["A short quote from the article."]]>
+      </description>
+    </item>
+  </channel>
+</rss>
