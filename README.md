@@ -9,12 +9,12 @@ DailyScope is also a learning project for professional software engineering prac
 
 ## Status
 
-Early development. Only the Next.js scaffold exists so far.
+Early development.
 
 | Area | Status |
 |---|---|
 | Next.js frontend scaffold | Done |
-| News collection (RSS fetch + normalize) | Next up |
+| News collection (RSS fetch + normalize, 4 sources) | Done — prints results, not stored yet |
 | Database (Supabase) | Not started |
 | AI summaries | Not started |
 | Mandarin reading | Not started |
@@ -35,6 +35,20 @@ npm install     # install dependencies from package-lock.json
 npm run dev     # start the dev server at http://localhost:3000
 npm run lint    # run ESLint
 npm run build   # production build
+
+npm test              # run unit tests once (Vitest)
+npm run test:watch    # re-run tests on every save
+npm run typecheck     # TypeScript type check (Vitest does not type-check)
+npm run fetch-news    # fetch all news sources and print a summary
+```
+
+## Project structure
+
+```
+app/                  Next.js pages and layouts
+lib/news/             News collection: sources, feed fetching, normalization (+ tests)
+lib/news/__fixtures__ Synthetic RSS files used by tests
+scripts/              Command-line scripts run with tsx
 ```
 
 ## Development workflow
