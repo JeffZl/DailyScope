@@ -14,8 +14,8 @@ Early development.
 | Area | Status |
 |---|---|
 | Next.js frontend scaffold | Done |
-| News collection (RSS fetch + normalize, 4 sources) | Done — prints results, not stored yet |
-| Database (Supabase) | Not started |
+| News collection (RSS fetch + normalize, 4 sources) | Done |
+| Database (Supabase): `articles` table, saving from `fetch-news` | In progress |
 | AI summaries | Not started |
 | Mandarin reading | Not started |
 | Tests / CI / deployment | Not started |
@@ -39,16 +39,33 @@ npm run build   # production build
 npm test              # run unit tests once (Vitest)
 npm run test:watch    # re-run tests on every save
 npm run typecheck     # TypeScript type check (Vitest does not type-check)
-npm run fetch-news    # fetch all news sources and print a summary
+npm run fetch-news    # fetch all sources and save new articles to Supabase
+npm run fetch-news -- --dry-run   # fetch and print only, no database
 ```
+
+### Environment variables
+
+Copy the template and fill in values from the Supabase dashboard:
+
+```bash
+cp .env.example .env.local
+```
+
+`.env.local` is git-ignored. Never commit real keys, and never prefix secret variables with `NEXT_PUBLIC_` (those are sent to the browser).
+
+### Database migrations
+
+SQL migrations live in `supabase/migrations/`, named `<timestamp>_<description>.sql`. For now they are applied manually in the Supabase SQL editor, in file-name order. Any change to the `Topic` or `Language` types in `lib/news/types.ts` needs a new migration updating the matching `check` constraints.
 
 ## Project structure
 
 ```
 app/                  Next.js pages and layouts
-lib/news/             News collection: sources, feed fetching, normalization (+ tests)
+lib/db/               Database clients (server-side only)
+lib/news/             News collection: sources, feed fetching, normalization, storage (+ tests)
 lib/news/__fixtures__ Synthetic RSS files used by tests
 scripts/              Command-line scripts run with tsx
+supabase/migrations/  SQL migrations for the database schema
 ```
 
 ## Development workflow
