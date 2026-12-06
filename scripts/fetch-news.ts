@@ -1,12 +1,14 @@
 /**
- * Fetch every source, normalize the items, and print a summary.
- * Nothing is stored yet — that comes with the database milestone.
+ * Fetch every source, normalize the items, print a summary, and save new articles to Supabase.
  *
- * Run with: npm run fetch-news
+ * Run with:   npm run fetch-news               (needs .env.local)
+ * Preview:    npm run fetch-news -- --dry-run  (fetch and print only, no database)
  */
+import { createSupabaseAdminClient } from "../lib/db/supabase-admin";
 import { fetchFeed } from "../lib/news/fetch-feed";
 import { normalizeItem } from "../lib/news/normalize";
 import { NEWS_SOURCES } from "../lib/news/sources";
+import { saveArticles } from "../lib/news/store";
 import type { Article, NewsSource } from "../lib/news/types";
 
 interface SourceReport {
@@ -37,6 +39,9 @@ async function collectSource(source: NewsSource, now: Date): Promise<SourceRepor
 }
 
 async function main(): Promise<void> {
+  const dryRun = process.argv.includes("--dry-run");
+  // Create the client first, so a missing .env.local fails before we spend time fetching.
+  const supabase = dryRun ? null : createSupabaseAdminClient();
   const now = new Date();
   // Fetch all sources at the same time instead of one after another.
   const reports = await Promise.all(NEWS_SOURCES.map((source) => collectSource(source, now)));
@@ -55,11 +60,19 @@ async function main(): Promise<void> {
     }
   }
 
-  const uniqueUrls = new Set(reports.flatMap((r) => r.articles.map((a) => a.url)));
+  const allArticles = reports.flatMap((r) => r.articles);
+  const uniqueUrls = new Set(allArticles.map((a) => a.url));
   const failedSources = reports.filter((r) => r.error).length;
   console.log(
     `\nTotal: ${uniqueUrls.size} unique articles from ${reports.length - failedSources}/${reports.length} sources`,
   );
+
+  if (supabase === null) {
+    console.log("Dry run: nothing saved.");
+  } else {
+    const { attempted, inserted } = await saveArticles(supabase, allArticles);
+    console.log(`Saved: ${inserted} new, ${attempted - inserted} already stored.`);
+  }
 
   // A non-zero exit code tells whoever ran this (you, or later a scheduler) that something failed.
   if (failedSources > 0) process.exitCode = 1;
