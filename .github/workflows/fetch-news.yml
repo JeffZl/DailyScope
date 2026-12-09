@@ -1,0 +1,36 @@
+name: Fetch news
+
+on:
+  schedule:
+    - cron: "17 11,23 * * *" # 06:17 and 18:17 WIB (UTC+7), before the 07:00 / 19:00 briefings
+  workflow_dispatch: # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fetch-news
+  cancel-in-progress: false
+
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch and save news
+        run: npm run fetch-news
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
