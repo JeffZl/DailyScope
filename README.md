@@ -15,10 +15,13 @@ Early development.
 |---|---|
 | Next.js frontend scaffold | Done |
 | News collection (RSS fetch + normalize, 4 sources) | Done |
-| Database (Supabase): `articles` table, saving from `fetch-news` | In progress |
+| Database (Supabase): `articles` table, saving from `fetch-news` | Done |
+| Scheduled fetching (GitHub Actions, 06:17 and 18:17 WIB) | Done |
 | AI summaries | Not started |
 | Mandarin reading | Not started |
-| Tests / CI / deployment | Not started |
+| Unit tests | Done (Vitest) |
+| CI checks on pull requests | In progress |
+| Deployment | Not started |
 
 ## Tech stack
 
@@ -66,7 +69,21 @@ lib/news/             News collection: sources, feed fetching, normalization, st
 lib/news/__fixtures__ Synthetic RSS files used by tests
 scripts/              Command-line scripts run with tsx
 supabase/migrations/  SQL migrations for the database schema
+.github/workflows/    GitHub Actions workflows
 ```
+
+## Automation (GitHub Actions)
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `fetch-news.yml` | Daily at 11:17 and 23:17 UTC (06:17 / 18:17 WIB), or manually via **Actions → Fetch news → Run workflow** | Runs `npm run fetch-news` and saves new articles to Supabase |
+
+The fetch workflow needs two repository secrets (**Settings → Secrets and variables → Actions**): `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (a dedicated `github-actions` secret key, separate from the local one).
+
+Known limitations:
+- GitHub may delay scheduled runs, especially near the top of the hour.
+- In public repositories, scheduled workflows are disabled after 60 days without repository activity. Re-enable from the Actions tab.
+- RSS feeds only show their latest items, so articles published and pushed out of a feed between two runs are missed.
 
 ## Development workflow
 
