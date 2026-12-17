@@ -20,7 +20,7 @@ Early development.
 | AI summaries | Not started |
 | Mandarin reading | Not started |
 | Unit tests | Done (Vitest) |
-| CI checks on pull requests | In progress |
+| CI checks on pull requests (lint, type check, tests) | Done |
 | Deployment | Not started |
 
 ## Tech stack
@@ -41,7 +41,7 @@ npm run build   # production build
 
 npm test              # run unit tests once (Vitest)
 npm run test:watch    # re-run tests on every save
-npm run typecheck     # TypeScript type check (Vitest does not type-check)
+npm run typecheck     # generate Next.js route types, then TypeScript type check (Vitest does not type-check)
 npm run fetch-news    # fetch all sources and save new articles to Supabase
 npm run fetch-news -- --dry-run   # fetch and print only, no database
 ```
@@ -76,6 +76,7 @@ supabase/migrations/  SQL migrations for the database schema
 
 | Workflow | Trigger | What it does |
 |---|---|---|
+| `ci.yml` | Every pull request to `main`, and every push to `main` | Runs `npm run lint`, `npm run typecheck` and `npm test`. Needs no secrets. Required to pass before merging. |
 | `fetch-news.yml` | Daily at 11:17 and 23:17 UTC (06:17 / 18:17 WIB), or manually via **Actions → Fetch news → Run workflow** | Runs `npm run fetch-news` and saves new articles to Supabase |
 
 The fetch workflow needs two repository secrets (**Settings → Secrets and variables → Actions**): `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (a dedicated `github-actions` secret key, separate from the local one).
