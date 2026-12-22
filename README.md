@@ -17,6 +17,7 @@ Early development.
 | News collection (RSS fetch + normalize, 4 sources) | Done |
 | Database (Supabase): `articles` table, saving from `fetch-news` | Done |
 | Scheduled fetching (GitHub Actions, 06:17 and 18:17 WIB) | Done |
+| Articles page (newest first, by day, topic filter) | Done |
 | AI summaries | Not started |
 | Mandarin reading | Not started |
 | Unit tests | Done (Vitest) |
@@ -63,7 +64,7 @@ SQL migrations live in `supabase/migrations/`, named `<timestamp>_<description>.
 ## Project structure
 
 ```
-app/                  Next.js pages and layouts
+app/                  Next.js pages and layouts (the home page lists stored articles)
 lib/db/               Database clients (server-side only)
 lib/news/             News collection: sources, feed fetching, normalization, storage (+ tests)
 lib/news/__fixtures__ Synthetic RSS files used by tests
@@ -84,6 +85,7 @@ The fetch workflow needs two repository secrets (**Settings → Secrets and vari
 Known limitations:
 - GitHub may delay scheduled runs, especially near the top of the hour.
 - In public repositories, scheduled workflows are disabled after 60 days without repository activity. Re-enable from the Actions tab.
+- Some feeds update rarely: on 2026-12-22, Antara's politics feed had nothing newer than 15 December and Tempo's nothing newer than 20 December.
 - RSS feeds only show their latest items, so articles published and pushed out of a feed between two runs are missed.
 
 ## Development workflow
