@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --background: #f2f6fb;
+  --foreground: #14233d;
+  --muted: #52627c;
+
+  /* Colour of the Jakarta sky when an article was published. */
+  --sky-morning: #f0a04b;
+  --sky-afternoon: #3d97e0;
+  --sky-evening: #cf5673;
+  --sky-night: #35477d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111c33;
+    --foreground: #e8eef8;
+    --muted: #a3b1c9;
+    --sky-night: #6f83c4;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --font-sans: var(--font-schibsted-grotesk);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+:focus-visible {
+  outline: 2px solid var(--sky-afternoon);
+  outline-offset: 3px;
+}
+
+/* Rows touch, so consecutive bars join into one strip showing how the day passed. */
+.article-row {
+  border-left: 6px solid var(--sky);
+  padding: 0.875rem 0 0.875rem 1.25rem;
+}
+.article-row[data-period="morning"] { --sky: var(--sky-morning); }
+.article-row[data-period="afternoon"] { --sky: var(--sky-afternoon); }
+.article-row[data-period="evening"] { --sky: var(--sky-evening); }
+.article-row[data-period="night"] { --sky: var(--sky-night); }
