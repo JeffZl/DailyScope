@@ -1,5 +1,5 @@
 import { NEWS_SOURCES } from "./sources";
-import type { Language, Topic } from "./types";
+import type { Language, NewsSource, Topic } from "./types";
 
 /** DailyScope shows every time in Jakarta time, wherever the server runs. */
 const TIME_ZONE = "Asia/Jakarta";
@@ -33,7 +33,8 @@ export const TOPIC_LABELS: Record<Topic, string> = {
   finance: "Finance",
   world: "World",
   science: "Science",
-  "indonesian-politics": "Indonesian politics",
+  // The Indonesian feeds cover all national news, so "politics" would be misleading for now.
+  "indonesian-politics": "Indonesia",
 };
 
 /** Topics that at least one current source covers, so the filter never offers an empty topic. */
@@ -44,6 +45,16 @@ export const AVAILABLE_TOPICS: readonly Topic[] = [
 /** Read the ?topic= value from the URL. Anything unknown means "no filter". */
 export function parseTopic(value: string | string[] | undefined): Topic | null {
   return AVAILABLE_TOPICS.find((topic) => topic === value) ?? null;
+}
+
+/** The sources to show for a topic, or every source when there is no filter. */
+export function sourcesForTopic(topic: Topic | null): NewsSource[] {
+  return NEWS_SOURCES.filter((source) => topic === null || source.defaultTopic === topic);
+}
+
+/** Merge several lists of articles into one, newest first. */
+export function mergeNewestFirst(lists: readonly ArticleListItem[][]): ArticleListItem[] {
+  return lists.flat().sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
 
 // "en-CA" formats dates as YYYY-MM-DD.

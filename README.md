@@ -85,7 +85,8 @@ The fetch workflow needs two repository secrets (**Settings → Secrets and vari
 Known limitations:
 - GitHub may delay scheduled runs, especially near the top of the hour.
 - In public repositories, scheduled workflows are disabled after 60 days without repository activity. Re-enable from the Actions tab.
-- Some feeds update rarely: on 2026-12-22, Antara's politics feed had nothing newer than 15 December and Tempo's nothing newer than 20 December.
+- A feed can stop getting new articles without any error, as Antara's politics feed and Tempo's national feed did. Nothing alerts us to this yet.
+- The page only shows current sources. Articles from removed sources stay in the database.
 - RSS feeds only show their latest items, so articles published and pushed out of a feed between two runs are missed.
 
 ## Development workflow

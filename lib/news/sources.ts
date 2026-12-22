@@ -1,8 +1,9 @@
 import type { NewsSource } from "./types";
 
 /**
- * The curated source list. Feed URLs were checked manually on 2026-12-06.
- * Note: Tempo's /politik feed returned 403 Forbidden, so we use /nasional instead.
+ * The curated source list. All feeds were last checked on 2026-12-22.
+ * Before adding one, check that it is still being updated: Antara's politics feed and Tempo's
+ * national feed were replaced because they respond normally but rarely get new articles.
  */
 export const NEWS_SOURCES: readonly NewsSource[] = [
   {
@@ -20,16 +21,16 @@ export const NEWS_SOURCES: readonly NewsSource[] = [
     defaultTopic: "technology",
   },
   {
-    id: "antara-politik",
-    name: "Antara News",
-    feedUrl: "https://www.antaranews.com/rss/politik.xml",
+    id: "cnn-indonesia-nasional",
+    name: "CNN Indonesia",
+    feedUrl: "https://www.cnnindonesia.com/nasional/rss",
     language: "id",
     defaultTopic: "indonesian-politics",
   },
   {
-    id: "tempo-nasional",
-    name: "Tempo",
-    feedUrl: "https://rss.tempo.co/nasional",
+    id: "bbc-indonesia",
+    name: "BBC News Indonesia",
+    feedUrl: "https://feeds.bbci.co.uk/indonesia/rss.xml",
     language: "id",
     defaultTopic: "indonesian-politics",
   },

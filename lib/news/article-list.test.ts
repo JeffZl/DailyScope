@@ -4,8 +4,11 @@ import {
   formatTime,
   getDayPeriod,
   groupByDay,
+  mergeNewestFirst,
   parseTopic,
+  sourcesForTopic,
 } from "./article-list";
+import { NEWS_SOURCES } from "./sources";
 
 function makeItem(id: number, publishedAt: string): ArticleListItem {
   return {
@@ -38,6 +41,27 @@ describe("groupByDay", () => {
 
   it("returns no days for no articles", () => {
     expect(groupByDay([])).toEqual([]);
+  });
+});
+
+describe("mergeNewestFirst", () => {
+  it("interleaves lists by publication time, whatever time zone each is written in", () => {
+    const newest = makeItem(1, "2026-12-06T10:00:00+07:00"); // 03:00 UTC
+    const middle = makeItem(2, "2026-12-06T02:00:00Z");
+    const oldest = makeItem(3, "2026-12-06T01:00:00Z");
+    expect(mergeNewestFirst([[middle], [newest, oldest]])).toEqual([newest, middle, oldest]);
+  });
+});
+
+describe("sourcesForTopic", () => {
+  it("returns only sources for the topic", () => {
+    const sources = sourcesForTopic("indonesian-politics");
+    expect(sources.length).toBeGreaterThan(0);
+    expect(sources.every((source) => source.language === "id")).toBe(true);
+  });
+
+  it("returns every source when there is no filter", () => {
+    expect(sourcesForTopic(null)).toHaveLength(NEWS_SOURCES.length);
   });
 });
 
