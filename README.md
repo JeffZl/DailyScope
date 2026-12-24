@@ -18,7 +18,7 @@ Early development.
 | Database (Supabase): `articles` table, saving from `fetch-news` | Done |
 | Scheduled fetching (GitHub Actions, 06:17 and 18:17 WIB) | Done |
 | Articles page (newest first, by day, topic filter) | Done |
-| AI summaries | Not started |
+| AI summaries | In progress: provider adapters and comparison script built, provider not chosen yet |
 | Mandarin reading | Not started |
 | Unit tests | Done (Vitest) |
 | CI checks on pull requests (lint, type check, tests) | Done |
@@ -45,11 +45,13 @@ npm run test:watch    # re-run tests on every save
 npm run typecheck     # generate Next.js route types, then TypeScript type check (Vitest does not type-check)
 npm run fetch-news    # fetch all sources and save new articles to Supabase
 npm run fetch-news -- --dry-run   # fetch and print only, no database
+npm run compare-ai    # give the same articles to Gemini and Groq, write reports/ai-comparison.md
+npm run compare-ai -- --dry-run   # print the prompt only, no AI
 ```
 
 ### Environment variables
 
-Copy the template and fill in values from the Supabase dashboard:
+Copy the template and fill in values. The comments in it say where to find each one:
 
 ```bash
 cp .env.example .env.local
@@ -65,6 +67,8 @@ SQL migrations live in `supabase/migrations/`, named `<timestamp>_<description>.
 
 ```
 app/                  Next.js pages and layouts (the home page lists stored articles)
+lib/ai/               AI provider interface and adapters (Gemini, Groq)
+lib/briefing/         Briefing prompt and checking of AI answers
 lib/db/               Database clients (server-side only)
 lib/news/             News collection: sources, feed fetching, normalization, storage (+ tests)
 lib/news/__fixtures__ Synthetic RSS files used by tests

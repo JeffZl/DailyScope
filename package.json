@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "fetch-news": "tsx --env-file-if-exists=.env.local scripts/fetch-news.ts"
+    "fetch-news": "tsx --env-file-if-exists=.env.local scripts/fetch-news.ts",
+    "compare-ai": "tsx --env-file-if-exists=.env.local scripts/compare-ai.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
